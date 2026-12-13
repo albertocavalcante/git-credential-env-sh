@@ -57,26 +57,9 @@ pre-commit:
 
 commit-msg:
   commands:
-    conventional-commit:
-      run: |
-        msg=$(head -1 {1})
-        if ! echo "$msg" | grep -qE '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?: .+'; then
-          echo "Commit message must follow conventional format: type(scope): description"
-          echo "Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert"
-          echo "Got: $msg"
-          exit 1
-        fi
-      fail_text: "Use conventional commit format: type(scope): description"
-
-    msg-length:
-      run: |
-        msg=$(head -1 {1})
-        len=${#msg}
-        if [ "$len" -gt 72 ]; then
-          echo "Commit message first line is $len chars (max 72)"
-          exit 1
-        fi
-      fail_text: "Keep commit message first line under 72 characters"
+    conventional:
+      run: scripts/check-conventional-subject.sh --commit-file "{1}"
+      fail_text: "Use a Conventional Commit subject such as feat(api)!: remove v1"
 
 pre-push:
   parallel: true

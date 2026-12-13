@@ -32,7 +32,11 @@ fmt-check:
 # ─── Check ───────────────────────────────────────────────
 
 # Run all quality checks (what CI runs)
-check: fmt-check lint
+check: fmt-check lint test-conventions
+
+# Verify the commit subject policy
+test-conventions:
+    scripts/check-conventional-subject-test.sh
 
 # ─── Editor ──────────────────────────────────────────────
 

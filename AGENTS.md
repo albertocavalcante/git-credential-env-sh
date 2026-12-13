@@ -20,7 +20,9 @@ bin/           -- The credential helper script
 
 ## Conventions
 
-- Semantic commits: `type(scope): description` (max 72 chars)
+- Use `type(scope): description` for commit subjects and PR titles. Scope is optional.
+  Allow a single breaking marker as in `feat!: remove v1` or `feat(api)!: remove v1`.
+  Only the final squash subject has a 72-character limit, including ` (#N)`.
 - Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
 - Format with shfmt before committing (`shfmt -w -i 2 -ci -bn`)
 - Lint with shellcheck -- all warnings are errors

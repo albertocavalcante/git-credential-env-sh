@@ -27,13 +27,19 @@ jobs:
           fetch-depth: 0
 
       - name: Install shfmt
-        run: go install mvdan.cc/sh/v3/cmd/shfmt@latest
+        run: |
+          export GOBIN="$RUNNER_TEMP/shfmt-bin"
+          go install mvdan.cc/sh/v3/cmd/shfmt@v3.14.1
+          echo "$GOBIN" >> "$GITHUB_PATH"
 
       - name: Format check
-        run: shfmt -d -i 2 -ci -bn bin/git-credential-env-sh
+        run: shfmt -d -i 2 -ci -bn bin/git-credential-env-sh scripts/*.sh
 
       - name: Lint
-        run: shellcheck bin/git-credential-env-sh
+        run: shellcheck bin/git-credential-env-sh scripts/*.sh
+
+      - name: Test commit subjects
+        run: scripts/check-conventional-subject-test.sh
 
       - name: SonarCloud Analysis
         uses: SonarSource/sonarcloud-github-action@ffc3010689be73b8e5ae0c57ce35968afd7909e8 # v5.0.0
